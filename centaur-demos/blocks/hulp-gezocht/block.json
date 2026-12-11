@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "centaur/hulp-gezocht",
+	"version": "1.0.0",
+	"title": "Hulp gezocht",
+	"category": "widgets",
+	"icon": "groups",
+	"description": "Demo’s in de komende weken waarvoor nog begeleiders nodig zijn.",
+	"keywords": [ "centaur", "demo", "halplanning", "begeleiders", "vrijwilligers" ],
+	"textdomain": "centaur-demos",
+	"attributes": {
+		"weken": { "type": "number", "default": 6 },
+		"toonKop": { "type": "boolean", "default": true },
+		"toonBegeleiders": { "type": "boolean", "default": true }
+	},
+	"supports": { "html": false, "align": [ "wide", "full" ] },
+	"editorScript": "centaur-demos-editor",
+	"style": "centaur-demos"
+}

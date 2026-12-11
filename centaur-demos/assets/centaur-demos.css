@@ -1,0 +1,155 @@
+/* Komende demo's / Hulp gezocht. Lettertype en kleuren van het thema; alleen de markeringen hebben een eigen kleur. */
+
+.centaur-demos {
+	margin-block: 1.5em;
+}
+
+.centaur-demos .centaur-demos__kop {
+	margin: 0 0 0.25em;
+}
+
+.centaur-demos .centaur-demos__periode {
+	margin: 0 0 0.75em;
+	font-size: 0.875em;
+	opacity: 0.75;
+}
+
+/* De indeling hangt af van de breedte van het blok zelf (container query), niet van het scherm:
+   in een smalle inhoudskolom of zijbalk past de tabel ook op een groot scherm niet.
+   Schuiven is alleen nog het vangnet voor browsers zonder container queries. */
+.centaur-demos__schuif {
+	container-type: inline-size;
+	overflow-x: auto;
+}
+
+.centaur-demos .centaur-demos__tabel {
+	width: 100%;
+	border-collapse: collapse;
+	margin: 0;
+	font-size: 0.95em;
+}
+
+.centaur-demos .centaur-demos__tabel th,
+.centaur-demos .centaur-demos__tabel td {
+	padding: 0.4em 0.6em;
+	text-align: left;
+	vertical-align: top;
+	border: 0;
+	border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+	/* Lange woorden (titel, type) mogen afbreken in plaats van de tabel breder te maken. */
+	overflow-wrap: anywhere;
+}
+
+.centaur-demos .centaur-demos__tabel th {
+	font-weight: 600;
+	border-bottom-width: 2px;
+	background: rgba(0, 0, 0, 0.04);
+	overflow-wrap: normal;
+}
+
+.centaur-demos .centaur-demos__datum {
+	white-space: nowrap;
+}
+
+.centaur-demos--komend .centaur-demos__rij--hulp {
+	background: #fdf3f4;
+}
+
+.centaur-demos .centaur-demos__vink {
+	color: #107c10;
+	font-weight: 700;
+	text-align: center;
+}
+
+.centaur-demos .centaur-demos__tekort {
+	color: #c50f1f;
+	font-weight: 700;
+}
+
+/* Opvallend: niet elke begeleider kan een borrel verzorgen. */
+.centaur-demos .centaur-demos__borrel {
+	display: inline-block;
+	padding: 0 0.4em;
+	border-radius: 4px;
+	background: #fff4ce;
+	color: #8a5300;
+	font-weight: 600;
+	font-size: 0.9em;
+}
+
+.centaur-demos .centaur-demos__begeleiders {
+	margin-top: 0.15em;
+	font-size: 0.85em;
+	font-style: italic;
+	opacity: 0.8;
+}
+
+.centaur-demos .centaur-demos__leeg,
+.centaur-demos .centaur-demos__fout {
+	margin: 0;
+}
+
+.centaur-demos .centaur-demos__verouderd,
+.centaur-demos .centaur-demos__fout-details {
+	margin: 0.5em 0 0;
+	font-size: 0.85em;
+	opacity: 0.75;
+}
+
+.centaur-demos .screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+/* Smal blok: elke demo als kaartje in plaats van een tabelrij.
+   Onder ongeveer 42em past de tabel met zeven kolommen niet zonder te schuiven. */
+@container (max-width: 42em) {
+	.centaur-demos .centaur-demos__tabel,
+	.centaur-demos .centaur-demos__tabel tbody,
+	.centaur-demos .centaur-demos__tabel tr,
+	.centaur-demos .centaur-demos__tabel td {
+		display: block;
+		width: 100%;
+	}
+
+	.centaur-demos .centaur-demos__tabel thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+	}
+
+	.centaur-demos .centaur-demos__tabel tr {
+		padding: 0.5em 0;
+		border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+	}
+
+	.centaur-demos .centaur-demos__tabel td {
+		display: flex;
+		gap: 0.75em;
+		padding: 0.15em 0.6em;
+		border: 0;
+		text-align: left;
+	}
+
+	.centaur-demos .centaur-demos__tabel td::before {
+		content: attr(data-label);
+		flex: 0 0 6.5em;
+		font-weight: 600;
+		opacity: 0.7;
+	}
+
+	.centaur-demos .centaur-demos__titel {
+		flex-wrap: wrap;
+	}
+
+	.centaur-demos .centaur-demos__titel .centaur-demos__begeleiders {
+		flex-basis: 100%;
+		padding-left: calc(6.5em + 0.75em);
+	}
+}
